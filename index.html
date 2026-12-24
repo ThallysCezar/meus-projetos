@@ -4,97 +4,137 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projetos do Thallys</title>
-<meta name="claude:search" content="Página que reúne os sites, apps e repositórios de Thallys Cézar, com um link direto para cada um. Cartões com a tela de cada site, separados em estudos, dia a dia, ferramentas e sites antigos, e uma lista de código no GitHub. Tem busca por nome ou tecnologia. Também: portal de projetos, hub de links, página de links.">
+<meta name="claude:search" content="Página que reúne os sites, apps e repositórios de Thallys Cézar. Cada cartão mostra a tela do site, para que serve e por que foi feito, com botão para abrir. Um seletor fixo separa estudos, dia a dia, ferramentas, sites antigos e código, e há busca. Visual arredondado em roxo e azul-escuro. Também: portal de projetos, hub de links.">
 <meta name="description" content="Sites, apps e código de Thallys Cézar em um só lugar.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffd23f'/%3E%3Cpath d='M7 7h8v8H7zM17 7h8v8h-8zM7 17h8v8H7z' fill='%231b1a17'/%3E%3Cpath d='M17 17h8v8h-8z' fill='%231f46e0'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%237452f2'/%3E%3Cpath d='M8 8h7v7H8zM17 8h7v7h-7zM8 17h7v7H8z' fill='%23fff'/%3E%3Cpath d='M17 17h7v7h-7z' fill='%23ffd43b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#171613);--ink:light-dark(#1b1a17,#f5f2e8);--soft:light-dark(#5c5a52,#b5b1a3);--line:light-dark(#dedbd0,#3a382f);--link:light-dark(#1f46e0,#9db1ff);--tile:light-dark(#f5f3ec,#24221d);--sun:#ffd23f;--night:#1b1a17}
+:root{color-scheme:light dark;--bg:light-dark(#f4f3fd,#191a2a);--card:light-dark(#fff,#222338);--up:light-dark(#fff,#2d2f4a);--line:light-dark(#dfddf0,#373a58);--ink:light-dark(#25263c,#f6f6fb);--text:light-dark(#3f4160,#d5d7e8);--soft:light-dark(#62668a,#a3a7c7);--pri:#6f4df0;--pri2:#5636c9;--focus:light-dark(#5534d6,#a99bff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:20px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Onest,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(28px,4vw,52px) max(5vw,16px)}
-.in{max-width:1240px;margin:auto}
-header{background:var(--sun);color:var(--night)}
-header.band{padding-bottom:26px}
-h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.025em;margin:0 0 22px}
-.tools{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
-input{flex:1 1 280px;max-width:440px;height:48px;padding:0 16px;font:inherit;color:var(--night);background:#fff;border:2px solid var(--night);border-radius:10px}
-input::placeholder{color:#5c5a52;opacity:1}
-nav{display:flex;flex-wrap:wrap;gap:0 20px}
-nav a{color:var(--night);font-weight:600;min-height:44px;display:flex;align-items:center;text-underline-offset:4px}
-:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:6px}
-header :focus-visible{outline-color:#1f46e0}
-h2{font-size:clamp(24px,3vw,32px);line-height:1.1;font-weight:800;letter-spacing:-.02em;margin:0 0 20px}
-section{margin-bottom:clamp(40px,5vw,64px)}
-.grid{display:grid;gap:32px 24px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
-article>a{display:block;color:inherit;text-decoration:none}
-article img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
-h3{font-size:20px;line-height:1.2;font-weight:800;margin:14px 0 4px}
-article>a:hover h3{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--sun);text-underline-offset:5px}
-article>a:hover img{border-color:var(--ink)}
-p{margin:0}
-.note{color:var(--soft);font-size:14px;margin-top:6px}
-.lock::before{content:"";display:inline-block;width:12px;height:13px;margin-right:6px;vertical-align:-1px;background:currentColor;clip-path:polygon(0 42%,15% 42%,15% 0,85% 0,85% 42%,100% 42%,100% 100%,0 100%,0 42%,33% 42%,67% 42%,67% 16%,33% 16%,33% 42%,0 42%)}
-.sub{display:flex;flex-wrap:wrap;gap:0 14px;margin-top:4px}
-.sub a{color:var(--link);font-size:15px;min-height:36px;display:flex;align-items:center;text-underline-offset:3px}
-.abas{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.abas button{font:600 15px/1 Onest,"Segoe UI",system-ui,sans-serif;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:none;color:inherit;cursor:pointer}
-.abas button:hover{border-color:var(--ink)}
-.abas button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:var(--night)}
-.abas span{font-weight:400;margin-left:6px}
-ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
-li a{display:block;height:100%;padding:12px 14px;border-radius:10px;background:var(--tile);color:inherit;text-decoration:none}
-li b{display:block;font-weight:600;line-height:1.3}
-li a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
-li span{display:block;font-size:14px;line-height:1.35;color:var(--soft);margin-top:2px}
 [hidden]{display:none!important}
-footer{border-top:1px solid var(--line)}
-footer.band{padding-block:22px}
-footer a{color:var(--link);display:inline-flex;min-height:44px;align-items:center;margin-right:20px}
-@media(max-width:600px){.grid{gap:22px}article>a{display:grid;grid-template-columns:118px 1fr;column-gap:14px;align-content:start}article img{grid-row:1/3;border-radius:8px}article h3{margin:0 0 2px;font-size:18px}article p{font-size:15px;line-height:1.4}article .note{font-size:13px}article>.note,article>.sub{margin-left:132px}nav{gap:0 18px}ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}li a{padding:10px 12px}li b{font-size:15px}li span{font-size:13px}.abas button{padding:0 12px}}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--text);font:500 17px/1.5 Nunito,"Segoe UI",system-ui,sans-serif}
+.in{max-width:1200px;margin-inline:auto;padding-inline:max(3vw,16px)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{color:var(--ink);line-height:1.15;text-wrap:balance}
+svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+header{padding-top:clamp(32px,5vw,60px);padding-bottom:22px}
+h1{font-size:clamp(34px,5vw,52px);font-weight:900;letter-spacing:-.02em}
+header p{font-size:clamp(17px,2vw,20px);margin-top:8px}
+
+/* seletor e busca */
+#barra{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:10px}
+#barra .in{display:flex;gap:12px;align-items:center;justify-content:space-between}
+#secoes{display:flex;gap:4px;padding:5px;background:var(--card);border:2px solid var(--line);border-radius:18px;overflow-x:auto;scrollbar-width:none}
+#secoes::-webkit-scrollbar{display:none}
+button{font:inherit;color:inherit;cursor:pointer}
+#secoes button{display:flex;align-items:center;gap:8px;flex:none;min-height:44px;padding:0 14px;border:0;border-radius:13px;background:none;font-weight:800;font-size:16px;color:var(--soft)}
+#secoes button:hover{color:var(--ink)}
+#secoes button:focus-visible{outline-offset:-3px}
+#secoes [aria-pressed=true],#secoes [aria-pressed=true]:hover{background:var(--pri);color:#fff}
+.busca{position:relative;flex:0 1 250px}
+.busca svg{position:absolute;left:14px;top:17px;color:var(--soft);pointer-events:none}
+input{width:100%;height:58px;padding:0 14px 0 46px;font:inherit;font-weight:700;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:18px}
+input::placeholder{color:var(--soft);opacity:1}
+
+/* seções */
+main{padding-top:24px;padding-bottom:40px}
+section{margin-bottom:clamp(44px,5vw,64px)}
+h2{display:flex;align-items:center;gap:12px;font-size:clamp(24px,3vw,30px);font-weight:900;letter-spacing:-.01em;margin-bottom:18px}
+h2 i{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;color:#fff;background:var(--c);box-shadow:0 4px 0 color-mix(in srgb,var(--c) 70%,#000)}
+.grade{display:grid;gap:20px;grid-template-columns:repeat(6,minmax(0,1fr))}
+article{position:relative;display:flex;flex-direction:column;grid-column:span 2;background:var(--card);border:2px solid var(--line);border-radius:22px;overflow:hidden}
+article:hover{border-color:var(--pri)}
+article img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border-bottom:2px solid var(--line)}
+.corpo{display:flex;flex-direction:column;flex:1;padding:18px 20px 20px}
+h3{font-size:21px;font-weight:900}
+.corpo p{margin-top:8px}
+.corpo .pq{color:var(--soft)}
+.pe{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:auto;padding-top:18px}
+.pe a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:14px;background:var(--pri);box-shadow:0 4px 0 var(--pri2);color:#fff;font-weight:800;text-decoration:none}
+.pe a::after{content:"";position:absolute;inset:0;border-radius:20px}
+.pe a:hover{background:var(--pri2)}
+.pe span{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:700;color:var(--soft)}
+.pe svg{width:18px;height:18px}
+.meio{grid-column:span 3}
+.largo{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.largo img{height:100%;border-bottom:0;border-right:2px solid var(--line)}
+.largo .corpo{padding:28px 30px}
+.largo h3{font-size:28px}
+
+/* código */
+#abas{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+#abas button{min-height:44px;padding:0 15px;border:2px solid var(--line);border-radius:14px;background:none;font-weight:800;font-size:16px}
+#abas button:hover{border-color:var(--soft)}
+#abas [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+#abas span{font-weight:700;margin-left:7px;opacity:.7}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+li a{display:block;height:100%;padding:13px 16px;border-radius:16px;background:var(--card);border:2px solid var(--line);color:inherit;text-decoration:none}
+li a:hover{border-color:var(--pri)}
+li b{display:block;font-weight:800;line-height:1.3;color:var(--ink)}
+li span{display:block;font-size:15px;line-height:1.35;color:var(--soft);margin-top:2px}
+#vazio{padding:40px 0;text-align:center;font-weight:700}
+footer{border-top:2px solid var(--line);padding-block:16px}
+footer a{color:var(--text);font-weight:800;display:inline-flex;min-height:44px;align-items:center;margin-right:22px;text-underline-offset:4px}
+
+@media(max-width:1080px){#secoes svg{display:none}}
+@media(max-width:900px){#barra{top:-62px}#barra .in{flex-direction:column-reverse;align-items:stretch}.busca{flex:none}input{height:50px;border-radius:16px}.busca svg{top:14px}article,.meio{grid-column:span 3}.trio:last-child{grid-column:1/-1}.largo{grid-column:1/-1}}
+@media(max-width:620px){body{font-size:16px}.grade{gap:16px}article,.meio,.trio:last-child,.largo{grid-column:1/-1;display:flex}.largo img{height:auto;border-right:0;border-bottom:2px solid var(--line)}article img{aspect-ratio:2/1;object-position:top}.corpo,.largo .corpo{padding:16px}h3,.largo h3{font-size:21px}#secoes button{padding:0 12px}ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}li a{padding:11px 12px}li span{font-size:14px}#abas button{padding:0 12px}}
 </style>
 </head>
 <body>
-<header class="band"><div class="in">
+<header class="in">
 <h1>Projetos do Thallys</h1>
-<div class="tools">
-<input id="busca" type="search" placeholder="Buscar: java, treino, jogo…" aria-label="Buscar projeto" autocomplete="off">
-<nav id="nav" aria-label="Seções"></nav>
-</div>
-</div></header>
-<main class="band"><div class="in">
+<p>Sites e apps que fiz para estudar, resolver coisas do dia a dia e testar ideias.</p>
+</header>
+<div id="barra"><div class="in">
+<div id="secoes" role="group" aria-label="Mostrar"></div>
+<label class="busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg><input id="busca" type="search" placeholder="Buscar projeto" aria-label="Buscar projeto" autocomplete="off"></label>
+</div></div>
+<main class="in">
 <div id="lista"></div>
 <p id="vazio" role="status" hidden>Nenhum projeto com esse nome. Tente outra palavra.</p>
-</div></main>
-<footer class="band"><div class="in"><a href="https://github.com/ThallysCezar">GitHub</a><a href="https://www.linkedin.com/in/thallyscezar/">LinkedIn</a></div></footer>
+</main>
+<footer><div class="in"><a href="https://github.com/ThallysCezar">GitHub</a><a href="https://www.linkedin.com/in/thallyscezar/">LinkedIn</a></div></footer>
 <script>
 {
-/* Para incluir um site: copie um bloco de SITES, troque os textos e ponha a imagem (800x500) em img/.
+/* Para incluir um site: copie um bloco de SITES e ponha a imagem (800x500) em img/.
+     t: nome   u: endereço   i: imagem   d: para que serve   pq: por que foi feito (opcional)
+     n: observação   l: 1 se pede login   b: texto do botão   f: formato (trio, meio, largo ou quarto)
    Para incluir um repositório: acrescente uma linha em CODIGO: [nome do repositório, título, descrição]. */
-const G = "https://github.com/ThallysCezar/", P = "https://thallyscezar.github.io/", E = P + "estudos-geral/";
+const G = "https://github.com/ThallysCezar/", P = "https://thallyscezar.github.io/";
+const ICONES = {
+  todos: '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>',
+  estudos: '<path d="M12 6c-2-1.500-5-2-8-2v14c3 0 6 .5 8 2 2-1.500 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/>',
+  "dia-a-dia": '<path d="M4 9h16l-2 11H6zM8 9l3-5M16 9l-3-5"/>',
+  ferramentas: '<path d="M14.500 6.500a4 4 0 0 1 5-2l-2.500 2.500 0 2 2 0L21.500 6.500a4.500 4.500 0 0 1-6 5.500L8 19.500a2.100 2.100 0 0 1-3-3L12.500 9a4 4 0 0 1 2-2.500z"/>',
+  antigos: '<path d="M3 5h18v4H3zM5 9v10h14V9M10 13h4"/>',
+  codigo: '<path d="m8 7-5 5 5 5M16 7l5 5-5 5"/>',
+  cadeado: '<path d="M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3"/>'
+};
+const ic = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONES[n]}</svg>`;
 const SITES = [
-  ["estudos", "Estudos", [
-    { t: "Concursos de TI", u: P + "estudos-concursos-ti/", i: "concursos", d: "Preparação para o BACEN: trilha semanal, questões de prova, revisões e jogo.", n: "Publicado com GitHub Actions" },
-    { t: "OAB 2ª fase: Penal", u: P + "estudos-direito-site/", i: "oab", d: "Peças, temas, provas com espelho e cronograma do exame.", n: "Publicado com GitHub Actions" },
-    { t: "Estudos de programação", u: E, i: "programacao", d: "Trilhas, cadernos, laboratório e simulados de backend e IA.", n: "Publicado com GitHub Actions",
-      s: [["Java", "trilhas/java.html"], ["Spring", "trilhas/spring.html"], ["System Design", "trilhas/system-design.html"], ["Docker e Kubernetes", "trilhas/docker-kubernetes.html"], ["IA", "trilhas/ia.html"], ["Git", "cadernos/git.html"], ["Simulados", "lab/simulados.html"], ["Ver tudo", "acervo.html"]] }
+  ["estudos", "Estudos", "#6f4df0", [
+    { f: "trio", t: "Concursos de TI", u: P + "estudos-concursos-ti/", i: "concursos", d: "Organiza a preparação para a área de TI do Banco Central: o que estudar em cada semana, questões de provas anteriores e revisões." },
+    { f: "trio", t: "OAB 2ª fase: Penal", u: P + "estudos-direito-site/", i: "oab", d: "Prepara para a 2ª fase da OAB em Direito Penal: treina as peças, corrige pelo espelho da prova e mostra onde melhorar." },
+    { f: "trio", t: "Estudos de programação", u: P + "estudos-geral/", i: "programacao", d: "Reúne meu material de estudo de backend e IA em um só lugar, com conteúdo, exercícios e simulados para praticar." }
   ]],
-  ["dia-a-dia", "Dia a dia", [
-    { t: "Riscô, lista de compras", u: "https://app-lista-feira.vercel.app", i: "risco", d: "Lista de mercado que soma o total e risca o que já está no carrinho.", n: "Entra com Google, só contas autorizadas", l: 1 },
-    { t: "Meu Treino", u: "https://meu-treino-rho.vercel.app", i: "treino", d: "Treinos de força, perda de gordura e ganho de músculo.", n: "Entra com Google, só contas convidadas", l: 1 }
+  ["dia-a-dia", "Dia a dia", "#249a55", [
+    { f: "meio", t: "Riscô, lista de compras", u: "https://app-lista-feira.vercel.app", i: "risco", d: "Monta a lista de mercado, soma o total enquanto você compra e risca o que já está no carrinho.", n: "Só contas autorizadas", l: 1 },
+    { f: "meio", t: "Meu Treino", u: "https://meu-treino-rho.vercel.app", i: "treino", d: "Guarda os treinos de força, com foco em perder gordura e ganhar músculo.", n: "Só contas convidadas", l: 1 }
   ]],
-  ["ferramentas", "Ferramentas", [
-    { t: "Orquestra", u: G + "Orquestrador-app", i: "orquestra", d: "App para Windows e Linux que organiza agentes de código em um canvas visual.", n: "Para baixar, em teste" },
-    { t: "Doc Architect", u: P + "docs-md/", i: "docs", d: "Gera a documentação de um projeto para agentes de IA, da ideia ao plano.", n: "Pede uma chave gratuita do Groq ou OpenRouter" },
-    { t: "Prompt Studio", u: E + "ferramentas/prompt-studio.html", i: "prompt", d: "Monta prompts melhores e compacta contexto para IA.", s: [["Formatador de texto", "ferramentas/refinador.html"], ["Pomodoro", "ferramentas/pomodoro.html"]] }
+  ["ferramentas", "Ferramentas", "#0b84c4", [
+    { f: "largo", t: "Orquestra", u: G + "Orquestrador-app", i: "orquestra", b: "Ver e baixar", d: "App para Windows e Linux que coloca vários agentes de código em um quadro visual. As mensagens entre eles esperam a minha aprovação.", pq: "Fiz porque eu usava vários agentes ao mesmo tempo e tinha virado o mensageiro: copiava a resposta de um terminal e colava no outro.", n: "Em teste" },
+    { f: "meio", t: "Doc Architect", u: P + "docs-md/", i: "docs", d: "Transforma a ideia de um projeto nos documentos que um agente de IA precisa para programar: contexto, requisitos e plano.", n: "Pede uma chave de IA gratuita" },
+    { f: "meio", t: "Prompt Studio", u: P + "estudos-geral/ferramentas/prompt-studio.html", i: "prompt", d: "Ajuda a escrever prompts melhores e a resumir conversas longas para continuar com a IA sem perder o contexto." }
   ]],
-  ["antigos", "Portfólio e sites antigos", [
-    { t: "Portfólio", u: P, i: "portfolio", d: "Meu site pessoal, em inglês.", n: "Versão de 2023" },
-    { t: "ReciclaRec", u: "https://reciclarec.netlify.app", i: "recicla", d: "Projeto da faculdade sobre reciclagem, em React.", n: "2022" },
-    { t: "Rota das Oficinas", u: "https://projetorotadasoficinas.netlify.app", i: "rota", d: "Teste de programação para uma vaga de estágio, em React.", n: "2022" },
-    { t: "DS Vendas", u: "https://dsvendas-thallyscezar.netlify.app", i: "vendas", d: "Painel de vendas feito na Semana Spring React.", n: "2022. O painel abre sem dados" }
+  ["antigos", "Sites antigos", "#c2600f", [
+    { f: "meio", t: "Portfólio", u: P, i: "portfolio", d: "Meu site pessoal, em inglês, com formação, experiência e projetos.", pq: "Fiz para me apresentar como desenvolvedor.", n: "De 2023, desatualizado" },
+    { f: "meio", t: "ReciclaRec", u: "https://reciclarec.netlify.app", i: "recicla", d: "Explica reciclagem, sustentabilidade e cidades inteligentes.", pq: "Fiz para um projeto da faculdade.", n: "2022" },
+    { f: "meio", t: "Rota das Oficinas", u: "https://projetorotadasoficinas.netlify.app", i: "rota", d: "Três desafios de programação resolvidos em React.", pq: "Fiz para o teste de uma vaga de estágio.", n: "2022" },
+    { f: "meio", t: "DS Vendas", u: "https://dsvendas-thallyscezar.netlify.app", i: "vendas", d: "Painel para comparar o desempenho de vendedores.", pq: "Fiz durante a Semana Spring React, da DevSuperior.", n: "2022, hoje abre sem dados" }
   ]]
 ];
 const CODIGO = [
@@ -166,26 +206,40 @@ const CODIGO = [
   ]]
 ];
 const $ = id => document.getElementById(id);
-const card = x => `<article data-b="${x.t} ${x.d} ${x.n || ""} ${(x.s || []).map(s => s[0]).join(" ")}"><a href="${x.u}"><img src="img/${x.i}.jpg" width="800" height="500" alt=""><h3>${x.t}</h3><p>${x.d}</p></a>${x.n ? `<p class="note${x.l ? " lock" : ""}">${x.n}</p>` : ""}${x.s ? `<div class="sub">${x.s.map(([t, u]) => `<a href="${E + u}">${t}</a>`).join("")}</div>` : ""}</article>`;
-$("lista").innerHTML = SITES.map(([id, t, l]) => `<section id="${id}"><h2>${t}</h2><div class="grid">${l.map(card).join("")}</div></section>`).join("") +
-  `<section id="codigo"><h2>Código no GitHub</h2><div class="abas" id="abas" role="group" aria-label="Tecnologia">${CODIGO.map(([t, l], i) => `<button type="button" data-g="${i}">${t}<span>${l.length}</span></button>`).join("")}</div><ul>${CODIGO.map(([t, l], i) => l.map(([r, n, d]) => `<li data-g="${i}" data-b="${t} ${n} ${d} ${r}"><a href="${G + r}"><b>${n}</b><span>${d}</span></a></li>`).join("")).join("")}</ul></section>`;
-$("nav").innerHTML = [...SITES.map(([id, t]) => [id, t === "Portfólio e sites antigos" ? "Portfólio" : t]), ["codigo", "Código"]].map(([id, t]) => `<a href="#${id}">${t}</a>`).join("");
+const titulo = (id, t, c) => `<h2><i style="--c:${c}">${ic(id)}</i>${t}</h2>`;
+const card = x => `<article class="${x.f}" data-b="${x.t} ${x.d} ${x.pq || ""}"><img src="img/${x.i}.jpg" width="800" height="500" alt=""><div class="corpo"><h3>${x.t}</h3><p>${x.d}</p>${x.pq ? `<p class="pq">${x.pq}</p>` : ""}<div class="pe"><a href="${x.u}" aria-label="${x.b || "Abrir"}: ${x.t}">${x.b || "Abrir"}</a>${x.n ? `<span>${x.l ? ic("cadeado") : ""}${x.n}</span>` : ""}</div></div></article>`;
+$("lista").innerHTML = SITES.map(([id, t, c, l]) => `<section id="${id}">${titulo(id, t, c)}<div class="grade">${l.map(card).join("")}</div></section>`).join("") +
+  `<section id="codigo">${titulo("codigo", "Código no GitHub", "#4a4d78")}<div id="abas" role="group" aria-label="Tecnologia">${CODIGO.map(([t, l], i) => `<button type="button" data-g="${i}">${t}<span>${l.length}</span></button>`).join("")}</div><ul>${CODIGO.map(([t, l], i) => l.map(([r, n, d]) => `<li data-g="${i}" data-b="${t} ${n} ${d} ${r}"><a href="${G + r}"><b>${n}</b><span>${d}</span></a></li>`).join("")).join("")}</ul></section>`;
+$("secoes").innerHTML = [["todos", "Todos"], ...SITES.map(([id, t]) => [id, t]), ["codigo", "Código"]].map(([id, t]) => `<button type="button" data-s="${id}">${ic(id)}${t}</button>`).join("");
+
 const limpa = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 const itens = [...document.querySelectorAll("[data-b]")].map(e => [e, limpa(e.dataset.b)]);
-let aba = "0";
-const filtra = () => {
-  const q = limpa($("busca").value).split(/\s+/).filter(Boolean);
+const secoes = [...document.querySelectorAll("section")];
+let secao = "todos", aba = "0";
+const mostra = () => {
+  const q = limpa($("busca").value).split(/\s+/).filter(Boolean), buscando = q.length > 0;
   let n = 0;
-  for (const [e, b] of itens) { e.hidden = !q.every(p => b.includes(p)) || (!q.length && e.dataset.g && e.dataset.g !== aba); if (!e.hidden) n++; }
-  for (const e of document.querySelectorAll("section")) e.hidden = !e.querySelector("[data-b]:not([hidden])");
-  // na busca aparecem os repositórios de todas as tecnologias, então as abas saem
-  $("abas").hidden = q.length > 0;
+  for (const [e, b] of itens) { e.hidden = buscando ? !q.every(p => b.includes(p)) : !!e.dataset.g && e.dataset.g !== aba; if (!e.hidden) n++; }
+  // a busca olha todas as seções e todas as tecnologias
+  for (const e of secoes) e.hidden = buscando ? !e.querySelector("[data-b]:not([hidden])") : secao !== "todos" && e.id !== secao;
+  $("abas").hidden = buscando;
   for (const b of $("abas").children) b.setAttribute("aria-pressed", b.dataset.g === aba);
+  for (const b of $("secoes").children) b.setAttribute("aria-pressed", b.dataset.s === (buscando ? "todos" : secao));
   $("vazio").hidden = n > 0;
 };
-$("busca").addEventListener("input", filtra);
-$("abas").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { aba = b.dataset.g; filtra(); } });
-filtra();
+const vaiPara = s => { secao = s; $("busca").value = ""; mostra(); const b = $("secoes").querySelector(`[data-s="${s}"]`), c = $("secoes"); c.scrollLeft = b.offsetLeft - c.offsetLeft - 40; };
+const doEndereco = () => { const h = location.hash.slice(1); vaiPara(secoes.some(e => e.id === h) ? h : "todos"); };
+$("secoes").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  vaiPara(b.dataset.s);
+  history.replaceState(null, "", b.dataset.s === "todos" ? location.pathname : "#" + b.dataset.s);
+  const topo = $("lista").getBoundingClientRect().top + scrollY - $("barra").offsetHeight - 14;
+  if (scrollY > topo) scrollTo(0, topo);
+});
+$("abas").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { aba = b.dataset.g; mostra(); } });
+$("busca").addEventListener("input", mostra);
+addEventListener("hashchange", doEndereco);
+doEndereco();
 }
 </script>
 </body>
