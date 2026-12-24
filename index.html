@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projetos do Thallys</title>
+<meta name="claude:search" content="Página que reúne os sites, apps e repositórios de Thallys Cézar, com um link direto para cada um. Cartões com a tela de cada site, separados em estudos, dia a dia, ferramentas e sites antigos, e uma lista de código no GitHub. Tem busca por nome ou tecnologia. Também: portal de projetos, hub de links, página de links.">
+<meta name="description" content="Sites, apps e código de Thallys Cézar em um só lugar.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffd23f'/%3E%3Cpath d='M7 7h8v8H7zM17 7h8v8h-8zM7 17h8v8H7z' fill='%231b1a17'/%3E%3Cpath d='M17 17h8v8h-8z' fill='%231f46e0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#171613);--ink:light-dark(#1b1a17,#f5f2e8);--soft:light-dark(#5c5a52,#b5b1a3);--line:light-dark(#dedbd0,#3a382f);--link:light-dark(#1f46e0,#9db1ff);--sun:#ffd23f;--night:#1b1a17}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Onest,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,52px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+header{background:var(--sun);color:var(--night)}
+header.band{padding-bottom:26px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.025em;margin:0 0 22px}
+.tools{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
+input{flex:1 1 280px;max-width:440px;height:48px;padding:0 16px;font:inherit;color:var(--night);background:#fff;border:2px solid var(--night);border-radius:10px}
+input::placeholder{color:#5c5a52;opacity:1}
+nav{display:flex;flex-wrap:wrap;gap:0 20px}
+nav a{color:var(--night);font-weight:600;min-height:44px;display:flex;align-items:center;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:6px}
+header :focus-visible{outline-color:#1f46e0}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;font-weight:800;letter-spacing:-.02em;margin:0 0 20px}
+section{margin-bottom:clamp(40px,5vw,64px)}
+.grid{display:grid;gap:32px 24px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+article>a{display:block;color:inherit;text-decoration:none}
+article img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+h3{font-size:20px;line-height:1.2;font-weight:800;margin:14px 0 4px}
+article>a:hover h3{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--sun);text-underline-offset:5px}
+article>a:hover img{border-color:var(--ink)}
+p{margin:0}
+.note{color:var(--soft);font-size:14px;margin-top:6px}
+.lock::before{content:"";display:inline-block;width:12px;height:13px;margin-right:6px;vertical-align:-1px;background:currentColor;clip-path:polygon(0 42%,15% 42%,15% 0,85% 0,85% 42%,100% 42%,100% 100%,0 100%,0 42%,33% 42%,67% 42%,67% 16%,33% 16%,33% 42%,0 42%)}
+.sub{display:flex;flex-wrap:wrap;gap:0 14px;margin-top:4px}
+.sub a{color:var(--link);font-size:15px;min-height:36px;display:flex;align-items:center;text-underline-offset:3px}
+.code{display:grid;gap:32px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.code h3{margin:0 0 6px;padding-bottom:8px;border-bottom:3px solid var(--sun)}
+ul{list-style:none;margin:0;padding:0}
+li a{display:block;padding:9px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+li b{font-weight:600;color:var(--link)}
+li a:hover b{text-decoration:underline;text-underline-offset:3px}
+li span{display:block;font-size:14px;color:var(--soft)}
+[hidden]{display:none!important}
+footer{border-top:1px solid var(--line)}
+footer.band{padding-block:22px}
+footer a{color:var(--link);display:inline-flex;min-height:44px;align-items:center;margin-right:20px}
+@media(max-width:600px){.grid{gap:22px}article>a{display:grid;grid-template-columns:118px 1fr;column-gap:14px;align-content:start}article img{grid-row:1/3;border-radius:8px}article h3{margin:0 0 2px;font-size:18px}article p{font-size:15px;line-height:1.4}article .note{font-size:13px}article>.note,article>.sub{margin-left:132px}nav{gap:0 18px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+<h1>Projetos do Thallys</h1>
+<div class="tools">
+<input id="busca" type="search" placeholder="Buscar: java, treino, jogo…" aria-label="Buscar projeto" autocomplete="off">
+<nav id="nav" aria-label="Seções"></nav>
+</div>
+</div></header>
+<main class="band"><div class="in">
+<div id="lista"></div>
+<p id="vazio" role="status" hidden>Nenhum projeto com esse nome. Tente outra palavra.</p>
+</div></main>
+<footer class="band"><div class="in"><a href="https://github.com/ThallysCezar">GitHub</a><a href="https://www.linkedin.com/in/thallyscezar/">LinkedIn</a></div></footer>
+<script>
+{
+/* Para incluir um site: copie um bloco de SITES, troque os textos e ponha a imagem (800x500) em img/.
+   Para incluir um repositório: acrescente uma linha em CODIGO: [nome do repositório, título, descrição]. */
+const G = "https://github.com/ThallysCezar/", P = "https://thallyscezar.github.io/", E = P + "estudos-geral/";
+const SITES = [
+  ["estudos", "Estudos", [
+    { t: "Concursos de TI", u: P + "estudos-concursos-ti/", i: "concursos", d: "Preparação para o BACEN: trilha semanal, questões de prova, revisões e jogo.", n: "Publicado com GitHub Actions" },
+    { t: "OAB 2ª fase: Penal", u: P + "estudos-direito-site/", i: "oab", d: "Peças, temas, provas com espelho e cronograma do exame.", n: "Publicado com GitHub Actions" },
+    { t: "Estudos de programação", u: E, i: "programacao", d: "Trilhas, cadernos, laboratório e simulados de backend e IA.", n: "Publicado com GitHub Actions",
+      s: [["Java", "trilhas/java.html"], ["Spring", "trilhas/spring.html"], ["System Design", "trilhas/system-design.html"], ["Docker e Kubernetes", "trilhas/docker-kubernetes.html"], ["IA", "trilhas/ia.html"], ["Git", "cadernos/git.html"], ["Simulados", "lab/simulados.html"], ["Ver tudo", "acervo.html"]] }
+  ]],
+  ["dia-a-dia", "Dia a dia", [
+    { t: "Riscô, lista de compras", u: "https://app-lista-feira.vercel.app", i: "risco", d: "Lista de mercado que soma o total e risca o que já está no carrinho.", n: "Entra com Google, só contas autorizadas", l: 1 },
+    { t: "Meu Treino", u: "https://meu-treino-rho.vercel.app", i: "treino", d: "Treinos de força, perda de gordura e ganho de músculo.", n: "Entra com Google, só contas convidadas", l: 1 }
+  ]],
+  ["ferramentas", "Ferramentas", [
+    { t: "Orquestra", u: G + "Orquestrador-app", i: "orquestra", d: "App para Windows e Linux que organiza agentes de código em um canvas visual.", n: "Para baixar, em teste" },
+    { t: "Doc Architect", u: P + "docs-md/", i: "docs", d: "Gera a documentação de um projeto para agentes de IA, da ideia ao plano.", n: "Pede uma chave gratuita do Groq ou OpenRouter" },
+    { t: "Prompt Studio", u: E + "ferramentas/prompt-studio.html", i: "prompt", d: "Monta prompts melhores e compacta contexto para IA.", s: [["Formatador de texto", "ferramentas/refinador.html"], ["Pomodoro", "ferramentas/pomodoro.html"]] }
+  ]],
+  ["antigos", "Portfólio e sites antigos", [
+    { t: "Portfólio", u: P, i: "portfolio", d: "Meu site pessoal, em inglês.", n: "Versão de 2023" },
+    { t: "ReciclaRec", u: "https://reciclarec.netlify.app", i: "recicla", d: "Projeto da faculdade sobre reciclagem, em React.", n: "2022" },
+    { t: "Rota das Oficinas", u: "https://projetorotadasoficinas.netlify.app", i: "rota", d: "Teste de programação para uma vaga de estágio, em React.", n: "2022" },
+    { t: "DS Vendas", u: "https://dsvendas-thallyscezar.netlify.app", i: "vendas", d: "Painel de vendas feito na Semana Spring React.", n: "2022. O painel abre sem dados" }
+  ]]
+];
+const CODIGO = [
+  ["Java e Spring", [
+    ["Project-Ecommerce-Microsservices", "E-commerce em microsserviços", "Spring Cloud, com GitHub Actions"],
+    ["Project-Ecommerce-Monolithic", "E-commerce monolítico", "A mesma loja em uma aplicação só"],
+    ["Challenger-5GBs", "Upload de 5 GB", "Envio em partes com só 2 GB de memória"],
+    ["Sistema-de-Checkin-de-Funcionarios", "Check-in de funcionários", "Ponto com painel para gestores"],
+    ["Sistema-de-produtos-e-carrinho", "Produtos e carrinho", "Spring Boot, Angular e RabbitMQ"],
+    ["Controle_de_Agendamento_Java", "Controle de agendamento", "Spring Boot"],
+    ["RabbitMQ-Docker-e-SpringBoot", "RabbitMQ com Docker", "Integração entre microsserviços"],
+    ["ms-course-springboot", "Microsserviços do curso", "Spring Boot"],
+    ["springboot-mongodb", "Spring com MongoDB", "Projeto de estudo"],
+    ["dslist-semanaDevSuperior", "DSList", "Lista de jogos"],
+    ["project-management-client", "Gestão de clientes", "CRUD com Angular e Spring Boot"],
+    ["Project-CRUD-Angular-Spring", "CRUD Angular e Spring", "Projeto de estudo"],
+    ["CRUD-without-Framewor", "CRUD sem framework", "Como as coisas funcionam por baixo"]
+  ]],
+  ["Quarkus", [
+    ["Ecommerce-Quarkus", "E-commerce com Quarkus", "Revisão de microsserviços"],
+    ["microsservices-Quarkus-Angular", "Heróis e vilões", "Microsserviços em que eles lutam"],
+    ["Quarkus-JsonToOdtToPDF", "JSON para PDF", "Gera o documento em ODT e converte"],
+    ["simples-crud-quarkus", "CRUD simples", "Primeiro contato com Quarkus"]
+  ]],
+  ["C# e .NET", [
+    ["System-manager-ASP.NETCore", "Aluguel de carros", "ASP.NET Core MVC e MySQL"],
+    ["MVCeCommerce", "E-commerce de cinema", "ASP.NET MVC com busca e carrinho"],
+    ["Api_DotNetChallenge", "API de produtos e estoque", ".NET 7"],
+    ["API_ASP.NETCoreMVC", "API com ASP.NET Core MVC", "Integração entre API e site"],
+    ["WebAPIBoilerplate", "Modelo de API", "Base para começar um projeto"]
+  ]],
+  ["Jogos", [
+    ["GameChess", "Xadrez em C#", "Joga no terminal"],
+    ["GameChessJava", "Xadrez em Java", "Joga no terminal"],
+    ["game-quiz-springboot", "Game Quiz", "Perguntas e respostas com Spring Boot"],
+    ["project-big-game-survey", "Big Game Survey", "Pesquisa sobre jogos"],
+    ["TicTacToeGame", "Jogo da velha em C#", ""],
+    ["jogo_velha", "Jogo da velha em JavaScript", ""],
+    ["Game_MataMosquito", "Mata Mosquito", "JavaScript"],
+    ["game_js", "Corrida", "Inspirado no dinossauro do Chrome"],
+    ["java_cobra", "Jogo da cobra", "Java"],
+    ["java_forca", "Jogo da forca", "Java"],
+    ["testando_JS_quiz", "Quiz em JavaScript", ""]
+  ]],
+  ["Sites e front-end", [
+    ["App_Nina", "Projeto Nina", "Login e CRUD em Angular"],
+    ["APP_Estagio", "App de estágio", "Contratação de estagiários"],
+    ["project-DevexSolucoes", "Devex Soluções", "Processo seletivo"],
+    ["E-Com-Frame", "E-commerce em React", "React e Axios"],
+    ["pokedex-react", "Pokédex", "React"],
+    ["conversor_react", "Conversor", "React"],
+    ["calculadora_react", "Calculadora em React", ""],
+    ["calculadora_js", "Calculadora em JavaScript", ""],
+    ["CronometroDigital_JS", "Cronômetro digital", "JavaScript"],
+    ["orcamento_pessoal", "Orçamento pessoal", "JavaScript"],
+    ["Chuva_Site", "Site da Chuva", "HTML e CSS"],
+    ["Replica_Spotify", "Réplica do Spotify", "HTML e CSS"],
+    ["blog_Tecblog", "Tecblog", "HTML, CSS e JavaScript"],
+    ["Site_noticias", "Site de notícias", "HTML e CSS"],
+    ["site_com_bulma", "Site com Bulma", "HTML"]
+  ]],
+  ["Arduino e C", [
+    ["interface_com_botoes_proj", "Botões para LED", "Página que liga e desliga um LED"],
+    ["buzzer_arduino", "Buzzer", "Projeto do IFPE"],
+    ["sinal_arduino", "Sinal", "Projeto do IFPE"],
+    ["teste_arduino", "LEDs", "Primeiro teste com Arduino"],
+    ["exercicio_c_curso", "Exercícios em C", "Curso de eletrônica"],
+    ["matriz_c", "Matriz em C", "Curso de eletrônica"]
+  ]]
+];
+const $ = id => document.getElementById(id);
+const card = x => `<article data-b="${x.t} ${x.d} ${x.n || ""} ${(x.s || []).map(s => s[0]).join(" ")}"><a href="${x.u}"><img src="img/${x.i}.jpg" width="800" height="500" alt=""><h3>${x.t}</h3><p>${x.d}</p></a>${x.n ? `<p class="note${x.l ? " lock" : ""}">${x.n}</p>` : ""}${x.s ? `<div class="sub">${x.s.map(([t, u]) => `<a href="${E + u}">${t}</a>`).join("")}</div>` : ""}</article>`;
+$("lista").innerHTML = SITES.map(([id, t, l]) => `<section id="${id}"><h2>${t}</h2><div class="grid">${l.map(card).join("")}</div></section>`).join("") +
+  `<section id="codigo"><h2>Código no GitHub</h2><div class="code">${CODIGO.map(([t, l]) => `<div class="grupo"><h3>${t}</h3><ul>${l.map(([r, n, d]) => `<li data-b="${t} ${n} ${d} ${r}"><a href="${G + r}"><b>${n}</b>${d ? `<span>${d}</span>` : ""}</a></li>`).join("")}</ul></div>`).join("")}</div></section>`;
+$("nav").innerHTML = [...SITES.map(([id, t]) => [id, t === "Portfólio e sites antigos" ? "Portfólio" : t]), ["codigo", "Código"]].map(([id, t]) => `<a href="#${id}">${t}</a>`).join("");
+const limpa = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const itens = [...document.querySelectorAll("[data-b]")].map(e => [e, limpa(e.dataset.b)]);
+const filtra = () => {
+  const q = limpa($("busca").value).split(/\s+/).filter(Boolean);
+  let n = 0;
+  for (const [e, b] of itens) { e.hidden = !q.every(p => b.includes(p)); if (!e.hidden) n++; }
+  for (const e of document.querySelectorAll(".grupo,section")) e.hidden = !e.querySelector("[data-b]:not([hidden])");
+  $("vazio").hidden = n > 0;
+};
+$("busca").addEventListener("input", filtra);
+filtra();
+}
+</script>
+</body>
+</html>
