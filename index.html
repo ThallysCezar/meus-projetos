@@ -60,7 +60,7 @@ h3{font-size:21px;font-weight:900}
 .meio{grid-column:span 3}
 .largo{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
 .largo img{height:100%;border-bottom:0;border-right:2px solid var(--line)}
-.largo .corpo{padding:28px 30px}
+.largo .corpo{padding:28px 34px;justify-content:center}.largo .pe{margin-top:6px}
 .largo h3{font-size:28px}
 
 /* código */
@@ -78,9 +78,9 @@ li span{display:block;font-size:15px;line-height:1.35;color:var(--soft);margin-t
 footer{border-top:2px solid var(--line);padding-block:16px}
 footer a{color:var(--text);font-weight:800;display:inline-flex;min-height:44px;align-items:center;margin-right:22px;text-underline-offset:4px}
 
-@media(max-width:1080px){#secoes svg{display:none}}
-@media(max-width:900px){#barra{top:-62px}#barra .in{flex-direction:column-reverse;align-items:stretch}.busca{flex:none}input{height:50px;border-radius:16px}.busca svg{top:14px}article,.meio{grid-column:span 3}.trio:last-child{grid-column:1/-1}.largo{grid-column:1/-1}}
-@media(max-width:620px){body{font-size:16px}.grade{gap:16px}article,.meio,.trio:last-child,.largo{grid-column:1/-1;display:flex}.largo img{height:auto;border-right:0;border-bottom:2px solid var(--line)}article img{aspect-ratio:2/1;object-position:top}.corpo,.largo .corpo{padding:16px}h3,.largo h3{font-size:21px}#secoes button{padding:0 12px}ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}li a{padding:11px 12px}li span{font-size:14px}#abas button{padding:0 12px}}
+@media(max-width:1050px){#barra{top:-62px}#barra .in{flex-direction:column-reverse;align-items:stretch}.busca{flex:none}input{height:50px;border-radius:16px}.busca svg{top:14px}}
+@media(max-width:900px){article,.meio{grid-column:span 3}.trio:last-child{grid-column:1/-1}.largo{grid-column:1/-1}}
+@media(max-width:620px){body{font-size:16px}.grade{gap:16px}article,.meio,.trio:last-child,.largo{grid-column:1/-1;display:flex}.largo img{height:auto;border-right:0;border-bottom:2px solid var(--line)}article img{aspect-ratio:2/1;object-position:top}.corpo,.largo .corpo{padding:16px}h3,.largo h3{font-size:21px}#secoes button{padding:0 12px}#secoes{mask-image:linear-gradient(90deg,#000 86%,transparent)}#secoes button:last-child{margin-right:44px}ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}li a{padding:11px 12px}li span{font-size:14px}#abas button{padding:0 12px}}
 </style>
 </head>
 <body>
@@ -101,11 +101,11 @@ footer a{color:var(--text);font-weight:800;display:inline-flex;min-height:44px;a
 {
 /* Para incluir um site: copie um bloco de SITES e ponha a imagem (800x500) em img/.
      t: nome   u: endereço   i: imagem   d: para que serve   pq: por que foi feito (opcional)
-     n: observação   l: 1 se pede login   b: texto do botão   f: formato (trio, meio, largo ou quarto)
+     n: observação   l: 1 se pede login   b: texto do botão   f: formato (trio, meio ou largo)
    Para incluir um repositório: acrescente uma linha em CODIGO: [nome do repositório, título, descrição]. */
 const G = "https://github.com/ThallysCezar/", P = "https://thallyscezar.github.io/";
 const ICONES = {
-  todos: '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>',
+  portfolio: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.500 3.500-7 8-7s8 2.500 8 7"/>',
   estudos: '<path d="M12 6c-2-1.500-5-2-8-2v14c3 0 6 .5 8 2 2-1.500 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/>',
   "dia-a-dia": '<path d="M4 9h16l-2 11H6zM8 9l3-5M16 9l-3-5"/>',
   ferramentas: '<path d="M14.500 6.500a4 4 0 0 1 5-2l-2.500 2.500 0 2 2 0L21.500 6.500a4.500 4.500 0 0 1-6 5.500L8 19.500a2.100 2.100 0 0 1-3-3L12.500 9a4 4 0 0 1 2-2.500z"/>',
@@ -115,6 +115,9 @@ const ICONES = {
 };
 const ic = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONES[n]}</svg>`;
 const SITES = [
+  ["portfolio", "Portfólio", "#d6455d", [
+    { f: "largo", t: "Meu portfólio", u: P, i: "portfolio", b: "Abrir portfólio", d: "Meu site pessoal, em português e inglês: projetos com simulações para testar na tela, experiência, tecnologias e currículo para baixar.", pq: "Fiz para me apresentar como desenvolvedor backend.", n: "Refeito em dezembro de 2026" }
+  ]],
   ["estudos", "Estudos", "#6f4df0", [
     { f: "trio", t: "Concursos de TI", u: P + "estudos-concursos-ti/", i: "concursos", d: "Organiza a preparação para a área de TI do Banco Central: o que estudar em cada semana, questões de provas anteriores e revisões." },
     { f: "trio", t: "OAB 2ª fase: Penal", u: P + "estudos-direito-site/", i: "oab", d: "Prepara para a 2ª fase da OAB em Direito Penal: treina as peças, corrige pelo espelho da prova e mostra onde melhorar." },
@@ -130,10 +133,9 @@ const SITES = [
     { f: "meio", t: "Prompt Studio", u: P + "estudos-geral/ferramentas/prompt-studio.html", i: "prompt", d: "Transforma a descrição de uma tarefa em um pedido completo para a IA e resume o contexto de um projeto para um agente." }
   ]],
   ["antigos", "Sites antigos", "#c2600f", [
-    { f: "meio", t: "Portfólio", u: P, i: "portfolio", d: "Meu site pessoal, em inglês, com formação, experiência e projetos.", pq: "Fiz para me apresentar como desenvolvedor.", n: "De 2023, desatualizado" },
-    { f: "meio", t: "ReciclaRec", u: "https://reciclarec.netlify.app", i: "recicla", d: "Explica reciclagem, sustentabilidade e cidades inteligentes.", pq: "Fiz para um projeto da faculdade.", n: "2022" },
-    { f: "meio", t: "Rota das Oficinas", u: "https://projetorotadasoficinas.netlify.app", i: "rota", d: "Três desafios de programação resolvidos em React.", pq: "Fiz para o teste de uma vaga de estágio.", n: "2022" },
-    { f: "meio", t: "DS Vendas", u: "https://dsvendas-thallyscezar.netlify.app", i: "vendas", d: "Painel para comparar o desempenho de vendedores.", pq: "Fiz durante a Semana Spring React, da DevSuperior.", n: "2022, hoje abre sem dados" }
+    { f: "trio", t: "ReciclaRec", u: "https://reciclarec.netlify.app", i: "recicla", d: "Explica reciclagem, sustentabilidade e cidades inteligentes.", pq: "Fiz para um projeto da faculdade.", n: "2022" },
+    { f: "trio", t: "Rota das Oficinas", u: "https://projetorotadasoficinas.netlify.app", i: "rota", d: "Três desafios de programação resolvidos em React.", pq: "Fiz para o teste de uma vaga de estágio.", n: "2022" },
+    { f: "trio", t: "DS Vendas", u: "https://dsvendas-thallyscezar.netlify.app", i: "vendas", d: "Painel para comparar o desempenho de vendedores.", pq: "Fiz durante a Semana Spring React, da DevSuperior.", n: "2022, hoje abre sem dados" }
   ]]
 ];
 const CODIGO = [
@@ -209,7 +211,7 @@ const titulo = (id, t, c) => `<h2><i style="--c:${c}">${ic(id)}</i>${t}</h2>`;
 const card = x => `<article class="${x.f}" data-b="${x.t} ${x.d} ${x.pq || ""}"><img src="img/${x.i}.jpg" width="800" height="500" alt=""><div class="corpo"><h3>${x.t}</h3><p>${x.d}</p>${x.pq ? `<p class="pq">${x.pq}</p>` : ""}<div class="pe"><a href="${x.u}" aria-label="${x.b || "Abrir"}: ${x.t}">${x.b || "Abrir"}</a>${x.n ? `<span>${x.l ? ic("cadeado") : ""}${x.n}</span>` : ""}</div></div></article>`;
 $("lista").innerHTML = SITES.map(([id, t, c, l]) => `<section id="${id}">${titulo(id, t, c)}<div class="grade">${l.map(card).join("")}</div></section>`).join("") +
   `<section id="codigo">${titulo("codigo", "Código no GitHub", "#4a4d78")}<div id="abas" role="group" aria-label="Tecnologia">${CODIGO.map(([t, l], i) => `<button type="button" data-g="${i}">${t}<span>${l.length}</span></button>`).join("")}</div><ul>${CODIGO.map(([t, l], i) => l.map(([r, n, d]) => `<li data-g="${i}" data-b="${t} ${n} ${d} ${r}"><a href="${G + r}"><b>${n}</b><span>${d}</span></a></li>`).join("")).join("")}</ul></section>`;
-$("secoes").innerHTML = [["todos", "Todos"], ...SITES.map(([id, t]) => [id, t]), ["codigo", "Código"]].map(([id, t]) => `<button type="button" data-s="${id}">${ic(id)}${t}</button>`).join("");
+$("secoes").innerHTML = [["todos", "Todos"], ...SITES.map(([id, t]) => [id, t]), ["codigo", "Código"]].map(([id, t]) => `<button type="button" data-s="${id}">${t}</button>`).join("");
 
 const limpa = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 const itens = [...document.querySelectorAll("[data-b]")].map(e => [e, limpa(e.dataset.b)]);
